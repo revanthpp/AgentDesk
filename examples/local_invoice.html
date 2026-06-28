@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Invoice #1048</title>
+  <style>
+    :root { color-scheme: light; font-family: Inter, system-ui, sans-serif; }
+    body { margin: 0; background: #f4f6f8; color: #18212b; }
+    main { max-width: 680px; margin: 64px auto; background: white; padding: 40px;
+      border-radius: 16px; box-shadow: 0 16px 48px rgba(20, 30, 45, .10); }
+    h1 { margin-top: 0; }
+    table { width: 100%; border-collapse: collapse; margin: 28px 0; }
+    th, td { padding: 12px 0; border-bottom: 1px solid #e5e9ee; text-align: left; }
+    td:last-child, th:last-child { text-align: right; }
+    .total { font-size: 1.2rem; font-weight: 700; }
+    label { display: block; font-weight: 650; margin-bottom: 8px; }
+    input { box-sizing: border-box; width: 100%; padding: 12px; border: 1px solid #aeb8c4;
+      border-radius: 8px; font-size: 1rem; }
+    button { margin-top: 12px; padding: 11px 18px; border: 0; border-radius: 8px;
+      background: #185adb; color: white; font-weight: 700; cursor: pointer; }
+    #result { margin-top: 18px; font-weight: 700; }
+    .success { color: #137333; }
+    .error { color: #b3261e; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Invoice #1048</h1>
+    <table aria-label="Invoice line items">
+      <thead><tr><th>Item</th><th>Amount</th></tr></thead>
+      <tbody>
+        <tr><td>Platform fee</td><td>$899.00</td></tr>
+        <tr><td>Usage overage</td><td>$249.92</td></tr>
+        <tr><td>Support fee</td><td>$100.00</td></tr>
+      </tbody>
+      <tfoot><tr class="total"><td>Total</td><td>$1,248.92</td></tr></tfoot>
+    </table>
+    <form id="invoice-form">
+      <label for="invoice-total">Enter the invoice total</label>
+      <input id="invoice-total" name="invoice-total" autocomplete="off">
+      <button type="submit">Confirm total</button>
+    </form>
+    <p id="result" role="status" aria-live="polite"></p>
+  </main>
+  <script>
+    document.querySelector("#invoice-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const result = document.querySelector("#result");
+      const correct = document.querySelector("#invoice-total").value.trim() === "$1,248.92";
+      result.textContent = correct ? "Success: invoice total confirmed." : "Incorrect total. Try again.";
+      result.className = correct ? "success" : "error";
+    });
+  </script>
+</body>
+</html>

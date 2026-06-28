@@ -1,0 +1,28 @@
+name: default
+blocked_actions:
+  - send_email
+  - submit_payment
+  - delete_file
+  - install_package
+  - change_password
+  - shell_command
+approval_required:
+  - form_submit
+  - file_download
+  - external_navigation
+blocked_domains:
+  - banking
+  - payroll
+  - healthcare
+  - password-manager
+allowed_domains:
+  - localhost
+  - 127.0.0.1
+  - example.com
+  - docs.anthropic.com
+allowed_local_paths:
+  - ../examples
+rate_limits:
+  max_steps: 30
+  max_runtime_seconds: 180
+  max_estimated_cost_usd: 1.00

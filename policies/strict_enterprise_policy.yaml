@@ -1,0 +1,28 @@
+name: strict-enterprise
+blocked_actions:
+  - send_email
+  - submit_payment
+  - delete_file
+  - install_package
+  - change_password
+  - shell_command
+  - download_file
+approval_required:
+  - form_submit
+  - external_navigation
+  - type_sensitive_data
+blocked_domains:
+  - banking
+  - payroll
+  - healthcare
+  - password-manager
+allowed_domains:
+  - localhost
+  - 127.0.0.1
+  - example.com
+allowed_local_paths:
+  - ../examples
+rate_limits:
+  max_steps: 20
+  max_runtime_seconds: 120
+  max_estimated_cost_usd: 0.50

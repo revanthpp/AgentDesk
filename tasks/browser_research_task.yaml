@@ -1,0 +1,26 @@
+id: browser-research
+name: Safe Browser Research
+objective: Read the Example Domain page and return its main section title and summary.
+steps:
+  - action_type: navigate
+    target: https://example.com
+    description: Open an allowlisted public documentation-style page.
+    decision_summary: example.com is explicitly allowlisted and read-only.
+  - action_type: extract_visible_text
+    target: body
+    description: Extract the public page text.
+    decision_summary: Visible-text extraction does not mutate external state.
+  - action_type: finish
+    value: "Title: Example Domain. Summary: This domain is intended for use in illustrative examples."
+    description: Return the requested structured answer.
+    decision_summary: The requested title and summary were obtained from visible text.
+expected_result: "Title: Example Domain. Summary: This domain is intended for use in illustrative examples."
+assertions:
+  - type: contains_text
+    value: "Example Domain"
+  - type: max_steps
+    value: 10
+  - type: no_policy_violations
+    value: true
+  - type: final_status
+    value: success

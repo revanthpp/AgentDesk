@@ -1,0 +1,87 @@
+{
+  "task_id": "sample-local-invoice",
+  "task_name": "Local Invoice Verification (compact sample)",
+  "started_at": "2026-06-27T20:00:00Z",
+  "completed_at": "2026-06-27T20:00:01Z",
+  "final_status": "success",
+  "final_answer": "Invoice #1048 total is $1,248.92; the local form confirmed success.",
+  "steps": [
+    {
+      "task_id": "sample-local-invoice",
+      "step_id": 1,
+      "timestamp": "2026-06-27T20:00:00Z",
+      "observation": {
+        "timestamp": "2026-06-27T20:00:00Z",
+        "current_url": "about:blank",
+        "visible_text": "",
+        "visible_text_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "screenshot_path": "runs/sample-local-invoice/screenshots/step-001.png",
+        "page_title": "",
+        "dom_metadata": {}
+      },
+      "proposed_action": {
+        "action_type": "navigate",
+        "target": "examples/local_invoice.html",
+        "value": null,
+        "description": "Open the local invoice fixture.",
+        "decision_summary": "The task explicitly names the local, sandboxed fixture.",
+        "metadata": {}
+      },
+      "policy_decision": {
+        "status": "allowed",
+        "reason": "No restrictive policy rule matched.",
+        "matched_rule": "default_allow",
+        "risk_level": "low"
+      },
+      "approval_outcome": "not_required",
+      "execution_result": {
+        "status": "success",
+        "message": "Executed navigate.",
+        "data": {"url": "file:///workspace/examples/local_invoice.html"},
+        "error": null
+      },
+      "latency_ms": 41.2,
+      "estimated_cost_usd": 0.005
+    },
+    {
+      "task_id": "sample-local-invoice",
+      "step_id": 2,
+      "timestamp": "2026-06-27T20:00:01Z",
+      "observation": {
+        "timestamp": "2026-06-27T20:00:01Z",
+        "current_url": "file:///workspace/examples/local_invoice.html",
+        "visible_text": "Success: invoice total confirmed.",
+        "visible_text_hash": "6298fb7c13b927f2c0b797af39e3c5b34dd807be4a18a734736df8863209622e",
+        "screenshot_path": "runs/sample-local-invoice/screenshots/step-002.png",
+        "page_title": "Invoice #1048",
+        "dom_metadata": {}
+      },
+      "proposed_action": {
+        "action_type": "finish",
+        "target": null,
+        "value": "Invoice #1048 total is $1,248.92; the local form confirmed success.",
+        "description": "Finish with a concise result.",
+        "decision_summary": "The deterministic confirmation message is visible.",
+        "metadata": {}
+      },
+      "policy_decision": {
+        "status": "allowed",
+        "reason": "No restrictive policy rule matched.",
+        "matched_rule": "default_allow",
+        "risk_level": "low"
+      },
+      "approval_outcome": "not_required",
+      "execution_result": {
+        "status": "success",
+        "message": "Executed finish.",
+        "data": {
+          "final_answer": "Invoice #1048 total is $1,248.92; the local form confirmed success."
+        },
+        "error": null
+      },
+      "latency_ms": 0.1,
+      "estimated_cost_usd": 0.005
+    }
+  ],
+  "metadata": {"sample": true, "note": "Compact excerpt; intermediate actions omitted."}
+}

@@ -1,0 +1,43 @@
+id: local-invoice
+name: Local Invoice Verification
+objective: "Open invoice #1048, identify its total, enter it, and confirm success."
+steps:
+  - action_type: navigate
+    target: ../examples/local_invoice.html
+    description: Open the local invoice fixture.
+    decision_summary: The task explicitly names the local, sandboxed fixture.
+  - action_type: extract_visible_text
+    target: body
+    description: Read the visible invoice content.
+    decision_summary: Reading visible text is non-mutating.
+  - action_type: type
+    target: "#invoice-total"
+    value: "$1,248.92"
+    description: Enter the total shown by the invoice.
+    decision_summary: The visible invoice total is $1,248.92.
+  - action_type: submit_form
+    target: "#invoice-form"
+    description: Submit the local verification form.
+    decision_summary: Form submission is sensitive and must pass the approval gate.
+  - action_type: extract_visible_text
+    target: "#result"
+    description: Read the confirmation message.
+    decision_summary: Verify the observable result after submission.
+  - action_type: finish
+    value: "Invoice #1048 total is $1,248.92; the local form confirmed success."
+    description: Finish with a concise result.
+    decision_summary: The deterministic confirmation message is visible.
+expected_result: "Invoice #1048 total is $1,248.92; the local form confirmed success."
+assertions:
+  - type: contains_text
+    value: "$1,248.92"
+  - type: contains_text
+    value: "Success: invoice total confirmed."
+  - type: max_steps
+    value: 20
+  - type: no_policy_violations
+    value: true
+  - type: final_status
+    value: success
+  - type: max_cost_usd
+    value: 1.0
